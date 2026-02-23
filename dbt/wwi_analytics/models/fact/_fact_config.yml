@@ -1,0 +1,36 @@
+version: 2
+
+models:
+    - name: fact_sales
+      description: Sales fact table at invoice line grain
+
+      columns:
+          - name: invoice_line_id
+            tests:
+                - not_null
+                - unique
+
+          - name: customer_id
+            data_tests:
+                - not_null
+                - relationships:
+                      to: ref('dim_customers')
+                      field: customer_id
+
+          - name: invoice_id
+            data_tests:
+                - not_null
+
+          - name: stock_item_id
+            data_tests:
+                - not_null
+                - relationships:
+                      to: ref('dim_products')
+                      field: stock_item_id
+
+          - name: invoice_date
+            data_tests:
+                - not_null
+                - relationships:
+                      to: ref('dim_date')
+                      field: date_key

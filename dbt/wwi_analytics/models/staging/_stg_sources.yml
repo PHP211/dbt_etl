@@ -1,0 +1,35 @@
+version: 2
+
+sources:
+  - name: raw
+    database: WWI_DB
+    schema: RAW
+
+    tables:
+      - name: wwi_sales_customers
+        columns:
+          - name: customerid
+            tests:
+              - not_null
+              - unique
+
+      - name: wwi_sales_invoices
+        columns:
+          - name: invoiceid
+            tests:
+              - not_null
+              - unique
+
+      - name: wwi_sales_invoice_lines
+        columns:
+          - name: invoicelineid
+            tests:
+              - not_null
+              - unique
+
+      - name: wwi_warehouse_stock_items
+        columns:
+          - name: stockitemid
+            tests:
+              - not_null
+              - unique

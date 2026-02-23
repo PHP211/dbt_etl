@@ -1,0 +1,46 @@
+version: "3.8"
+
+services:
+    postgres:
+        image: postgres:13
+        container_name: airflow_postgres
+        environment:
+            POSTGRES_USER: airflow
+            POSTGRES_PASSWORD: airflow
+            POSTGRES_DB: airflow
+        volumes:
+            - postgres_data:/var/lib/postgresql/data
+        healthcheck:
+            test: ["CMD", "pg_isready", "-U", "airflow"]
+            interval: 5s
+            retries: 5
+        networks:
+            - elt_network
+
+    airflow:
+        build: .
+        container_name: airflow
+        command: airflow standalone
+        environment:
+            AIRFLOW__CORE__EXECUTOR: LocalExecutor
+            AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+            AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres:5432/airflow
+            DBT_PROFILES_DIR: /opt/airflow/dbt
+        volumes:
+            - ./dags:/opt/airflow/dags
+            - ./dbt:/opt/airflow/dbt
+            - ./plugins:/opt/airflow/plugins
+        ports:
+            - "8080:8080"
+        depends_on:
+            postgres:
+                condition: service_healthy
+        networks:
+            - elt_network
+
+volumes:
+    postgres_data:
+
+networks:
+    elt_network:
+        external: true

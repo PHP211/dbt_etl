@@ -1,0 +1,15 @@
+wwi_analytics:
+    target: dev
+    outputs:
+        dev:
+            type: sqlserver
+            driver: "ODBC Driver 18 for SQL Server"
+            server: sqlserver
+            port: 1433
+            database: WWI_DB
+            schema: RAW
+            user: sa
+            password: YourStrong!Passw0rd
+            encrypt: False
+            trust_server_certificate: True
+            threads: 4

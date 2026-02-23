@@ -1,0 +1,79 @@
+version: 2
+
+models:
+    - name: stg_sales_customers
+      columns:
+          - name: customer_id
+            tests:
+                - not_null
+                - unique
+
+          - name: customer_category_id
+            tests:
+                - not_null
+
+          - name: is_on_credit_hold
+            tests:
+                - accepted_values:
+                      values: [true, false]
+
+          - name: is_statement_sent
+            tests:
+                - accepted_values:
+                      values: [true, false]
+
+    - name: stg_sales_invoices
+      columns:
+          - name: invoice_id
+            tests:
+                - not_null
+                - unique
+
+          - name: customer_id
+            tests:
+                - not_null
+                # - relationships:
+                #       to: ref('stg_sales_customers')
+                #       field: customer_id
+
+          - name: is_credit_note
+            tests:
+                - accepted_values:
+                      values: [true, false]
+
+    - name: stg_sales_invoice_lines
+      columns:
+          - name: invoice_line_id
+            tests:
+                - not_null
+                - unique
+
+          - name: invoice_id
+            tests:
+                - not_null
+                # - relationships:
+                #       to: ref('stg_sales_invoices')
+                #       field: invoice_id
+
+          - name: stock_item_id
+            tests:
+                - not_null
+                # - relationships:
+                #       to: ref('stg_warehouse_stock_items')
+                #       field: stock_item_id
+
+          - name: quantity
+            tests:
+                - not_null
+
+    - name: stg_warehouse_stock_items
+      columns:
+          - name: stock_item_id
+            tests:
+                - not_null
+                - unique
+
+          - name: is_chiller_stock
+            tests:
+                - accepted_values:
+                      values: [true, false]

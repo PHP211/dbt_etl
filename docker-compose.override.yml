@@ -1,0 +1,12 @@
+services:
+    airflow:
+        networks:
+            - elt_network
+
+    postgres:
+        networks:
+            - elt_network
+
+networks:
+    elt_network:
+        external: true
