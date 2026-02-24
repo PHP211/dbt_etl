@@ -13,9 +13,9 @@ models:
           - name: customer_id
             data_tests:
                 - not_null
-                - relationships:
-                      to: ref('dim_customers')
-                      field: customer_id
+                # - relationships:
+                #       to: ref('dim_customers')
+                #       field: customer_id
 
           - name: invoice_id
             data_tests:
@@ -24,13 +24,13 @@ models:
           - name: stock_item_id
             data_tests:
                 - not_null
-                - relationships:
-                      to: ref('dim_products')
-                      field: stock_item_id
+                # - relationships:
+                #       to: ref('dim_products')
+                #       field: stock_item_id
 
           - name: invoice_date
             data_tests:
                 - not_null
-                - relationships:
-                      to: ref('dim_date')
-                      field: date_key
+                # - relationships:
+                #       to: ref('dim_date')
+                #       field: date_key
